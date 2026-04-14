@@ -3,7 +3,7 @@ package main
 import (
 	"crypto/tls"
 	"fmt"
-	"golangrestapi/internal/api/middlewares"
+	mw "golangrestapi/internal/api/middlewares"
 	"log"
 	"net/http"
 	"path/filepath"
@@ -107,7 +107,8 @@ func main() {
 	server := &http.Server{
 		Addr: port,
 		// Handler: mux,
-		Handler: middlewares.SecurityHeaders(mux),
+		Handler: mw.SecurityHeaders(mw.Cors(mux)),
+		// Handler: mw.Cors(mux),
 		// Handler:   nil,
 		TLSConfig: tlsConfig,
 	}
