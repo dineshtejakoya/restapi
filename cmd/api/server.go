@@ -107,7 +107,7 @@ func main() {
 	server := &http.Server{
 		Addr: port,
 		// Handler: mux,
-		Handler: mw.ResponseTimeMiddleware(mw.SecurityHeaders(mw.Cors(mux))),
+		Handler: mw.Compression(mw.ResponseTimeMiddleware(mw.SecurityHeaders(mw.Cors(mux)))),
 		// Handler: mw.Cors(mux),
 		// Handler:   nil,
 		TLSConfig: tlsConfig,
